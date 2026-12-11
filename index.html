@@ -61,67 +61,67 @@
     <dt>Location</dt><dd>TBD</dd>
     <dt>Office hours</dt><dd>TBD</dd>
     <dt>Term</dt><dd>January 13 – May 4, 2027 (spring break March 13–21)</dd>
-    <dt>Background reference</dt><dd><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">Operating Systems: Three Easy Pieces</a> (free online). No required textbook.</dd>
+    <dt>Textbooks</dt><dd><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">Operating Systems: Three Easy Pieces</a> (OSTEP) and van Steen &amp; Tanenbaum, <a href="https://www.distributed-systems.net/index.php/books/ds4/">Distributed Systems</a> (DS). Both are free online.</dd>
   </dl>
   <p class="note">Draft. Dates follow the tentative TTU 2026–27 academic calendar and may change.</p>
 </section>
 
 <section id="overview">
   <h2>Overview</h2>
-  <p>This is a paper-driven graduate course on the design and implementation of operating systems. The first half covers the core of modern OS research: kernel structure, virtualization, concurrency and scheduling, memory, storage, kernel bypass and extensibility, and distributed foundations. The second half looks at systems built for demanding applications: real-time operating systems, robotics middleware, computing systems for autonomous driving, and systems support for machine learning and LLM workloads.</p>
-  <p>Each week has an instructor-led session and a session of student paper presentations. Every student presents one research paper and works on a semester-long course project with a written proposal, a midterm presentation and a final presentation. There is no final exam.</p>
+  <p>This graduate course studies the design and implementation of operating systems, from core mechanisms to the systems behind today's applications. The first part rebuilds and deepens the foundations: CPU scheduling, synchronization, virtual memory and file systems. The second part covers virtualization, containers and clouds, and distributed systems. The last part looks at systems built for demanding applications: real-time operating systems, robotics middleware, computing systems for autonomous driving, and systems support for machine learning and LLM workloads.</p>
+  <p>Lectures follow textbook chapters and one research paper per week. Every student presents one research paper and works on a semester-long team project with a written proposal, a midterm presentation and a final presentation. There are short quizzes, two programming homeworks and one midterm exam. There is no final exam.</p>
   <h3>Prerequisites</h3>
-  <p>An undergraduate operating systems course (processes, scheduling, virtual memory, file systems, basic synchronization) and programming experience in C/C++. A diagnostic in week 1 helps you check your preparation.</p>
+  <p>An undergraduate operating systems course and programming experience in C/C++. A diagnostic in week 1 helps you check your preparation.</p>
 </section>
 
 <section id="schedule">
   <h2>Schedule</h2>
   <div class="tablewrap">
   <table>
-    <thead><tr><th>Week</th><th>Dates</th><th>Topic</th><th>Core readings</th><th>Due</th></tr></thead>
+    <thead><tr><th>Week</th><th>Dates</th><th>Topic</th><th>Textbook</th><th>Core paper</th><th>Due</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Jan 13–15</td><td>Introduction; how to read and present a systems paper</td><td>The UNIX Time-Sharing System; Hints for Computer System Design</td><td>Diagnostic (ungraded)</td></tr>
-      <tr><td>2</td><td>Jan 19–22</td><td>OS structure: monolithic, microkernel, library OS</td><td>Exokernel; On µ-Kernel Construction</td><td>Paper sign-up</td></tr>
-      <tr><td>3</td><td>Jan 25–29</td><td>Virtualization, from hypervisors to microVMs</td><td>Xen and the Art of Virtualization; Firecracker</td><td>Team formation</td></tr>
-      <tr><td>4</td><td>Feb 1–5</td><td>Concurrency and scheduling</td><td>RCU Usage in the Linux Kernel; Scheduler Activations <em>or</em> ghOSt</td><td><span class="tag">Project proposal</span></td></tr>
-      <tr><td>5</td><td>Feb 8–12</td><td>Memory management</td><td>Memory Resource Management in VMware ESX Server; TPP <em>or</em> LegoOS</td><td></td></tr>
-      <tr><td>6</td><td>Feb 15–19</td><td>File systems and storage</td><td>Log-Structured File System; The Google File System</td><td></td></tr>
-      <tr><td>7</td><td>Feb 22–26</td><td>Kernel bypass and eBPF</td><td>Shenango <em>or</em> Arrakis; XRP</td><td></td></tr>
-      <tr class="milestone"><td>8</td><td>Mar 1–5</td><td colspan="2">Project midterm presentations</td><td>Progress report</td></tr>
-      <tr><td>9</td><td>Mar 8–12</td><td>Distributed foundations: clocks, RPC, consensus</td><td>Time, Clocks, and the Ordering of Events; Raft</td><td></td></tr>
-      <tr class="break"><td></td><td>Mar 13–21</td><td colspan="3">Spring break</td></tr>
-      <tr><td>10</td><td>Mar 22–26</td><td>Real-time operating systems</td><td>Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment; Priority Inheritance Protocols</td><td></td></tr>
-      <tr><td>11</td><td>Mar 29–Apr 2</td><td>Robotics middleware: ROS 2</td><td>Robot Operating System 2: Design, Architecture, and Uses in the Wild; Response-Time Analysis of ROS 2 Processing Chains</td><td></td></tr>
-      <tr><td>12</td><td>Apr 5–9</td><td>Computing systems for autonomous driving</td><td>The Architectural Implications of Autonomous Driving; D3: A Dynamic Deadline-Driven Approach for Building Autonomous Vehicles</td><td>Project checkpoint</td></tr>
-      <tr><td>13</td><td>Apr 12–16</td><td>Systems for ML: serving and GPU clusters</td><td>Clockwork <em>or</em> Clipper; Gandiva <em>or</em> Ray</td><td></td></tr>
-      <tr><td>14</td><td>Apr 19–23</td><td>OS for LLM and edge AI workloads</td><td>vLLM / PagedAttention; LithOS</td><td></td></tr>
-      <tr><td>15</td><td>Apr 26–30</td><td>Safety and trustworthy kernels</td><td>seL4; an empirical study of Rust-for-Linux</td><td></td></tr>
-      <tr class="milestone"><td>16</td><td>May 3–4</td><td colspan="2">Project final presentations</td><td>Final presentation</td></tr>
-      <tr class="milestone"><td></td><td>Finals week</td><td colspan="2">No final exam</td><td>Final report and code</td></tr>
+      <tr><td>1</td><td>Jan 13–15</td><td>Introduction; how to read a systems paper</td><td>OSTEP ch. 2</td><td>The UNIX Time-Sharing System</td><td>Diagnostic (ungraded)</td></tr>
+      <tr><td>2</td><td>Jan 19–22</td><td>Processes and CPU scheduling; cluster scheduling</td><td>OSTEP ch. 4–10</td><td>Lottery Scheduling (optional)</td><td>Quiz 1</td></tr>
+      <tr><td>3</td><td>Jan 25–29</td><td>Concurrency and synchronization</td><td>OSTEP ch. 26–32</td><td>Mesa monitors (optional)</td><td>HW1 out</td></tr>
+      <tr><td>4</td><td>Feb 1–5</td><td>Virtual memory</td><td>OSTEP ch. 18–22</td><td>Memory Resource Management in VMware ESX Server</td><td>Quiz 2</td></tr>
+      <tr><td>5</td><td>Feb 8–12</td><td>File systems and storage</td><td>OSTEP ch. 39–43</td><td>Log-Structured File System</td><td>HW1 due; Quiz 3; team formation; paper sign-up</td></tr>
+      <tr><td>6</td><td>Feb 15–19</td><td>OS structure and virtualization</td><td>OSTEP virtualization appendix</td><td>Xen and the Art of Virtualization</td><td><span class="tag">Project proposal</span> HW2 out</td></tr>
+      <tr><td>7</td><td>Feb 22–26</td><td>Containers, clusters and clouds</td><td>DS ch. 1–3</td><td>Firecracker</td><td>Quiz 4</td></tr>
+      <tr><td>8</td><td>Mar 1–5</td><td>Distributed systems 1: client-server, RPC, logical clocks</td><td>DS ch. 4, 6</td><td>Time, Clocks, and the Ordering of Events</td><td><span class="tag">Midterm exam</span> HW2 due</td></tr>
+      <tr class="milestone"><td>9</td><td>Mar 8–12</td><td colspan="3">Project midterm presentations</td><td>Progress report</td></tr>
+      <tr class="break"><td></td><td>Mar 13–21</td><td colspan="4">Spring break</td></tr>
+      <tr><td>10</td><td>Mar 22–26</td><td>Distributed systems 2: Chord, election, consensus</td><td>DS ch. 5, 6, 8</td><td>In Search of an Understandable Consensus Algorithm (Raft)</td><td>Quiz 5</td></tr>
+      <tr><td>11</td><td>Mar 29–Apr 2</td><td>Real-time operating systems</td><td>Lecture notes</td><td>Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment</td><td></td></tr>
+      <tr><td>12</td><td>Apr 5–9</td><td>Robotics middleware: ROS 2</td><td>ROS 2 documentation</td><td>Robot Operating System 2: Design, Architecture, and Uses in the Wild</td><td>Quiz 6; project checkpoint</td></tr>
+      <tr><td>13</td><td>Apr 12–16</td><td>Computing systems for autonomous driving</td><td>Computing Systems for Autonomous Driving (survey)</td><td>The Architectural Implications of Autonomous Driving</td><td></td></tr>
+      <tr><td>14</td><td>Apr 19–23</td><td>Systems for ML and LLM workloads</td><td>Lecture notes</td><td>vLLM / PagedAttention</td><td></td></tr>
+      <tr><td>15</td><td>Apr 26–30</td><td>Emerging topics: eBPF, kernel bypass, safe and verified kernels</td><td>Lecture notes</td><td>XRP (optional)</td><td></td></tr>
+      <tr class="milestone"><td>16</td><td>May 3–4</td><td colspan="3">Project final presentations</td><td>Final presentation</td></tr>
+      <tr class="milestone"><td></td><td>Finals week</td><td colspan="3">No final exam</td><td>Final report and code</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">Readings are tentative and will be finalized before the semester starts. No class on Monday, January 18 and Monday, March 29.</p>
+  <p class="note">Readings are tentative and will be finalized before the semester starts. No class on Monday, January 18 and Monday, March 29. The midterm exam is in class during week 8 and covers weeks 2–7.</p>
 </section>
 
 <section id="presentations">
   <h2>Paper presentations</h2>
-  <p>Every student presents one research paper during the second session of a week (weeks 3–7 and 9–15). You choose a paper from that week's pool, which is tied to the week's topic, and sign up in week 2. A good presentation explains the problem, the key idea, the evaluation, and what you would question or do differently. Everyone else reads the core readings and comes with questions.</p>
+  <p>Every student presents one research paper during the second session of a week (weeks 6–7 and 10–15). You choose a paper from that week's pool, which is tied to the week's topic, and sign up in week 5. A good presentation explains the problem, the key idea, the evaluation, and what you would question or do differently. Everyone else reads the core paper and comes with questions.</p>
 </section>
 
 <section id="project">
   <h2>Course project</h2>
-  <p>The project runs the whole semester, in teams of 2–3. It should build, measure or analyze a real system. Example directions: ROS 2 executor or DDS latency measurement; real-time scheduling on Linux for a perception pipeline; eBPF tracing of a robotics or autonomous-driving stack; GPU sharing between inference workloads; memory management for LLM serving; container versus microVM overhead for ML inference.</p>
+  <p>The project runs the whole semester, in teams of 2–3. Teams choose from a menu of scoped projects released in week 4, or propose their own with approval. Example directions: a scheduling-policy simulator; lock and barrier performance on the HPCC; a small Raft or Chord implementation; ROS 2 executor or DDS latency measurement; real-time scheduling on Linux for a perception pipeline; eBPF tracing of a robotics or autonomous-driving stack; GPU sharing between inference workloads; memory management for LLM serving; container versus microVM overhead for ML inference.</p>
   <div class="tablewrap">
   <table>
     <thead><tr><th>Milestone</th><th>When</th><th>Deliverable</th></tr></thead>
     <tbody>
-      <tr><td>Team formation</td><td>Weeks 2–3</td><td>Teams of 2–3</td></tr>
-      <tr><td>Proposal</td><td>Week 4</td><td>2-page document: problem, related work, approach, evaluation plan, timeline</td></tr>
-      <tr><td>Midterm presentation</td><td>Week 8</td><td>10-minute talk and a short progress report</td></tr>
+      <tr><td>Team formation</td><td>Week 5</td><td>Teams of 2–3</td></tr>
+      <tr><td>Proposal</td><td>Week 6</td><td>2-page document: problem, related work, approach, evaluation plan, timeline</td></tr>
+      <tr><td>Midterm presentation</td><td>Week 9</td><td>10-minute talk and a short progress report</td></tr>
       <tr><td>Checkpoint</td><td>Week 12</td><td>One-page status</td></tr>
       <tr><td>Final presentation</td><td>Week 16</td><td>15-minute talk with demo or results</td></tr>
-      <tr><td>Final report</td><td>Finals week</td><td>6-page workshop-style report and code</td></tr>
+      <tr><td>Final report</td><td>Finals week</td><td>4–6 page report and code</td></tr>
     </tbody>
   </table>
   </div>
@@ -133,10 +133,12 @@
   <table>
     <thead><tr><th>Component</th><th>Weight</th></tr></thead>
     <tbody>
-      <tr><td>Course project (proposal 5, midterm presentation 10, final presentation 15, final report and code 20)</td><td>50%</td></tr>
+      <tr><td>Course project (proposal 5, midterm presentation 8, final presentation 10, final report and code 12)</td><td>35%</td></tr>
+      <tr><td>Midterm exam</td><td>20%</td></tr>
+      <tr><td>Quizzes (6, lowest dropped)</td><td>15%</td></tr>
       <tr><td>Paper presentation</td><td>15%</td></tr>
-      <tr><td>Reading reviews or short quizzes on the core readings</td><td>20%</td></tr>
-      <tr><td>Participation</td><td>15%</td></tr>
+      <tr><td>Homework (2)</td><td>10%</td></tr>
+      <tr><td>Participation</td><td>5%</td></tr>
     </tbody>
   </table>
   </div>
